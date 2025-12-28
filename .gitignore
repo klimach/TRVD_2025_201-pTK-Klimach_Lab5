@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.vscode
+
+# Virtual environments
+.venv
+
+# Claude Code
+CLAUDE.md
+.claude/
+*.claude
+
+# Screenshots and temporary files
+Screenshot*.png
+Screenshot*.jpg

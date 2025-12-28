@@ -1,0 +1,20 @@
+<footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+        <div class="footer__cols">
+            
+            <nav class="footer__col" aria-label="Основні сторінки">
+                <a class="footer__link" href="{{ url_for('home') }}">Головна</a>
+                {% if current_user %}
+                    <a class="footer__link" href="{{ url_for('profile') }}">Профіль</a>
+                {% else %}
+                    <a class="footer__link" href="{{ url_for('web_login') }}">Логін</a>
+                    <a class="footer__link" href="{{ url_for('web_register') }}">Реєстрація</a>
+                {% endif %}
+            </nav>            
+            <nav class="footer__col" aria-label="Інше">
+                <a class="footer__link" href="{{ url_for('about') }}">Про сайт</a>
+            </nav>
+        </div>
+        <div class="footer__note">Лабораторна робота 4 - Соціальна мережа</div>
+    </div>
+</footer>

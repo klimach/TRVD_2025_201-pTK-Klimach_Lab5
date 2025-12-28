@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Friendline - Адмін-панель{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card__header">
+        <h1>Адмін-панель</h1>
+        <p>Керування користувачами системи</p>
+    </div>
+
+    <div class="card__body">
+        <form method="get" action="{{ url_for('admin_panel') }}" class="search-form">
+            <input
+                type="search"
+                name="q"
+                placeholder="Пошук за ім'ям, прізвищем, email або username..."
+                value="{{ q }}"
+                class="input input--search"
+            />
+            <button type="submit" class="btn btn--primary">Шукати</button>
+        </form>
+
+        {% if request.query_params.get('error') == 'cannot_deactivate_self' %}
+        <div class="alert alert--error">
+            Ви не можете деактивувати власний обліковий запис
+        </div>
+        {% endif %}
+
+        {% if request.query_params.get('error') == 'cannot_delete_self' %}
+        <div class="alert alert--error">
+            Ви не можете видалити власний обліковий запис
+        </div>
+        {% endif %}
+
+        <div class="users-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ім'я</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Роль</th>
+                        <th>Статус</th>
+                        <th>Створено</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr class="{{ 'inactive' if not user.is_active else '' }}">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.full_name }}</td>
+                        <td>@{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge {{ 'badge--admin' if user.is_admin else 'badge--user' }}">
+                                {{ user.role.value }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge {{ 'badge--success' if user.is_active else 'badge--inactive' }}">
+                                {{ "Активний" if user.is_active else "Деактивований" }}
+                            </span>
+                        </td>
+                        <td>{{ user.created_at|human_datetime }}</td>
+                        <td class="actions">
+                            {% if user.id != current_user.id %}
+                                {% if user.is_active %}
+                                <form method="post" action="{{ url_for('admin_deactivate_user', user_id=user.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn--small btn--warning" onclick="return confirm('Деактивувати користувача {{ user.username }}?')">
+                                        Деактивувати
+                                    </button>
+                                </form>
+                                {% endif %}
+                                <form method="post" action="{{ url_for('admin_delete_user', user_id=user.id) }}" style="display: inline;">
+                                    <button type="submit" class="btn btn--small btn--danger" onclick="return confirm('Видалити користувача {{ user.username }} назавжди? Цю дію неможливо скасувати!')">
+                                        Видалити
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text--muted">Ви</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem;">
+                            Користувачів не знайдено
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<style>
+.search-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.input--search {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.alert--error {
+    background-color: #fee;
+    border: 1px solid #fcc;
+    color: #c00;
+}
+
+.users-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+    table-layout: fixed;
+}
+
+thead {
+    background-color: #f5f5f5;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+th:nth-child(1), td:nth-child(1) { width: 50px; }
+th:nth-child(2), td:nth-child(2) { width: 150px; }
+th:nth-child(3), td:nth-child(3) { width: 120px; }
+th:nth-child(4), td:nth-child(4) { width: 200px; }
+th:nth-child(5), td:nth-child(5) { width: 80px; text-align: center; }
+th:nth-child(6), td:nth-child(6) { width: 100px; text-align: center; }
+th:nth-child(7), td:nth-child(7) { width: 150px; }
+th:nth-child(8), td:nth-child(8) {
+    width: 250px;
+    min-width: 250px;
+}
+
+th {
+    font-weight: 600;
+}
+
+th:nth-child(5), th:nth-child(6) {
+    text-align: center;
+}
+
+tr.inactive {
+    opacity: 0.6;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.badge--admin {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.badge--user {
+    background-color: #f5f5f5;
+    color: #666;
+}
+
+.badge--success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge--inactive {
+    background-color: #fafafa;
+    color: #999;
+}
+
+.actions {
+    min-height: 38px;
+}
+
+.btn--small {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.btn--warning {
+    background-color: #ff9800;
+    color: white;
+}
+
+.btn--warning:hover {
+    background-color: #f57c00;
+}
+
+.btn--danger {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn--danger:hover {
+    background-color: #d32f2f;
+}
+
+.text--muted {
+    color: #999;
+    font-style: italic;
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+}
+
+.layout {
+    max-width: min(1400px, 98vw) !important;
+}
+
+.content {
+    max-width: 100% !important;
+    min-width: auto !important;
+}
+
+.card {
+    overflow-x: auto;
+}
+
+.card__body {
+    overflow-x: visible;
+}
+</style>
+{% endblock %}

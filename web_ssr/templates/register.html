@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Friendline - Реєстрація{% endblock %}
+
+{% block content %}
+<section class="auth card" aria-labelledby="register-title">
+    <h1 id="register-title" class="card__title">Створити акаунт</h1>
+    <form class="auth__form" action="{{ url_for('register_form') }}" method="post" autocomplete="on">
+        <label class="field">
+            <span class="field__label">Ім'я</span>
+            <input class="field__input" type="text" name="first_name" placeholder="ex. Брюс"
+                value="{{ form.first_name or '' }}" required />
+            {% if errors.first_name %}<p class="u-error">{{ errors.first_name }}</p>{% endif %}
+        </label>
+
+        <label class="field">
+            <span class="field__label">Фамілія</span>
+            <input class="field__input" type="text" name="last_name" placeholder="ex. Вілліс"
+                value="{{ form.last_name or '' }}" required />
+            {% if errors.last_name %}<p class="u-error">{{ errors.last_name }}</p>{% endif %}
+        </label>
+
+        <label class="field">
+            <span class="field__label">Ім'я користувача</span>
+            <input class="field__input" type="text" name="username" placeholder="ex. bruce_willis"
+                value="{{ form.username or '' }}" required />
+            {% if errors.username %}<p class="u-error">{{ errors.username }}</p>{% endif %}
+        </label>
+
+        <label class="field">
+            <span class="field__label">Електронна пошта</span>
+            <input class="field__input" type="email" name="email" placeholder="ex. name@example.com"
+                value="{{ form.email or '' }}" required />
+            {% if errors.email %}<p class="u-error">{{ errors.email }}</p>{% endif %}
+        </label>
+
+        <label class="field">
+            <span class="field__label">Пароль</span>
+            <input class="field__input" type="password" name="password" placeholder="••••••••"
+                value="{{ form.password or '' }}" required />
+            {% if errors.password %}<p class="u-error">{{ errors.password }}</p>{% endif %}
+        </label>
+
+        <label class="field">
+            <span class="field__label">Підтвердження пароля</span>
+            <input class="field__input" type="password" name="password_confirm" placeholder="••••••••"
+                value="{{ form.password_confirm or '' }}" required />
+            {% if errors.password_confirm %}<p class="u-error">{{ errors.password_confirm }}</p>{% endif %}
+        </label>
+
+        <button class="btn btn--primary btn--block" type="submit">Зареєструватися</button>
+        <p class="u-muted">Вже маєте акаунт? <a class="u-link" href="{{ url_for('web_login') }}">Увійти</a></p>
+    </form>
+</section>
+{% endblock %}

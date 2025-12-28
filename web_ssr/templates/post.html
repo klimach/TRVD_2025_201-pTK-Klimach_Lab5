@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Friendline - Пост{% endblock %}
+
+{% block content %}
+
+{% include "partials/post_card.html" %}
+  <section class="card" aria-labelledby="comments-title">
+    <h2 id="comments-title" class="card__title">Коментарі ({{ post.comments | length }})</h2>
+
+    <form class="comment-form" action="{{ url_for('comment_create', post_id=post.id) }}" method="post">
+      <label class="field">
+        <textarea class="field__input" name="content" rows="3" placeholder="Напишіть коментар..." required></textarea>
+      </label>
+      <div class="comment-form__actions">
+        <button class="btn btn--primary" type="submit">Коментувати</button>
+      </div>
+    </form>
+
+    <div class="comments">
+      {% for comment in post.comments %}
+        {% include "partials/comment_card.html" %}
+      {% else %}
+        <p class="u-muted">Коментарів поки немає</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,20 @@
+<section class="card" aria-labelledby="make-post-title">
+  <h1 id="make-post-title" class="card__title">Поділитися думками</h1>
+  <form class="composer" action="{{ url_for('post_create') }}" method="post" enctype="multipart/form-data">
+    <label class="field">
+      <textarea class="field__input" name="content" rows="4" placeholder="Сьогодні чудовий день для..."></textarea>
+    </label>
+
+    <div class="composer__row">
+      <div class="file">
+        <input class="file__input" id="post-image" name="image" type="file" accept="image/*" />
+        <label class="btn file__label" for="post-image" aria-label="Додати зображення">
+          <span class="material-symbols-outlined" aria-hidden="true">image</span>
+        </label>
+      </div>
+      <div class="composer__actions">
+        <button class="btn btn--primary" type="submit">Опублікувати</button>
+      </div>
+    </div>
+  </form>
+</section>

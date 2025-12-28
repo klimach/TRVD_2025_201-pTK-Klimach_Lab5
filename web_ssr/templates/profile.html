@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Friendline - Профіль{% endblock %}
+
+{% block content %}
+<section class="profile card">
+    <div class="profile__header">
+        <div class="profile__cover" aria-hidden="true"></div>
+        <div class="profile__row">
+            <div class="avatar avatar--xl" aria-hidden="true">О</div>
+            <div class="profile__id">
+                <h1 class="profile__name">{{ user.short_name }}</h1>
+                <p class="profile__handle">@{{ user.username }}</p>
+            </div>
+            {% if user.id != current_user.id %}
+                <div class="profile__actions">
+                    <form method="post"
+                        action="{{ url_for('do_unfollow', user_id=user.id) if is_following else url_for('do_follow', user_id=user.id) }}">
+                        <button class="btn {{ 'btn--unfollow' if is_following else 'btn--primary' }}" type="submit">
+                            {{ "Відписатися" if is_following else "Підписатися" }}
+                        </button>
+                        <!-- <button class="btn" type="button">Повідомлення</button> -->
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+        <p class="profile__bio">
+            Коротко про себе. Люблю простий, чистий код і каву зранку.
+        </p>
+        <ul class="stats">
+            <li><span class="stats__num">{{ user.following|length }}</span><span class="stats__label">Підписаний</span>
+            </li>
+            <li><span class="stats__num">{{ user.followers|length }}</span><span class="stats__label">Підписники</span>
+            </li>
+            <li><span class="stats__num">{{ user.posts|length }}</span><span class="stats__label">Пост</span></li>
+        </ul>
+    </div>
+</section>
+<section class="feed" aria-label="Пости користувача">
+    {% for post in posts %}
+    {% include "partials/post_card.html" %}
+    {% endfor %}
+</section>
+{% endblock %}

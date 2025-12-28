@@ -1,0 +1,57 @@
+<article class="post card">
+  {% if post.author %}
+  <header class="post__header">
+    <div class="avatar" aria-hidden="true">{{ post.author.first_name | first }}</div>
+
+    <div class="post__meta">
+      <a class="post__author" href="{{ url_for('profile', user_id=post.author.id) }}">{{ post.author.short_name }}</a>
+      <time class="post__time" datetime="{{ post.created_at | iso_datetime }}">{{ post.created_at | human_datetime }}</time>
+    </div>
+
+    {% if current_user and current_user.id == post.author.id %}
+      <form class="post__actions" method="post" action="{{ url_for('post_delete', post_id=post.id) }}">
+        <button class="btn btn--ghost" type="submit" aria-label="Видалити пост"
+                onclick="return confirm('Видалити пост?')">
+          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+        </button>
+      </form>
+    {% else %}
+      <div></div>
+    {% endif %}
+  </header>
+  {% else %}
+  <header class="post__header">
+    <div class="avatar" aria-hidden="true">?</div>
+    <div class="post__meta">
+      <span class="post__author" style="color: #999;">[Видалений користувач]</span>
+      <time class="post__time" datetime="{{ post.created_at | iso_datetime }}">{{ post.created_at | human_datetime }}</time>
+    </div>
+  </header>
+  {% endif %}
+
+  <div class="post__body">{{ post.content }}</div>
+
+  {% if post.image_path %}
+    <figure class="post__media">
+      <img class="post__image" src="{{ post.image_path }}" alt="Зображення до поста" />
+    </figure>
+  {% endif %}
+
+  <footer class="post__footer">
+    <form method="post" action="{{ url_for('post_like', post_id=post.id) }}">
+      <button class="chip chip--icon" type="submit" aria-label="Подобається">
+        <span class="material-symbols-outlined" 
+          {% if post.is_liked %}
+            style="font-variation-settings:'FILL' 1; color:#e53935"
+          {% endif %}
+          aria-hidden="true">favorite</span>
+        <span class="counter">{{ post.likes | length }}</span>
+      </button>
+    </form>
+
+    <a class="chip chip--icon" href="{{ url_for('post', post_id=post.id) }}" aria-label="Коментувати">
+      <span class="material-symbols-outlined" aria-hidden="true">chat_bubble</span>
+      <span class="counter">{{ post.comments | length }}</span>
+    </a>
+  </footer>
+</article>

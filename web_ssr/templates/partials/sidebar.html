@@ -1,0 +1,15 @@
+{% from "partials/nav_macros.html" import nav_link with context %}
+<aside class="sidebar" aria-label="Головна навігація">
+  <nav>
+    <ul class="menu">
+      <li>{{ nav_link('home','Головна') }}</li>
+      {% if current_user %}
+      <li>{{ nav_link('profile','Профіль') }}</li>
+      {% else %}
+      <li>{{ nav_link('web_login','Логін') }}</li>
+      <li>{{ nav_link('web_register','Реєстрація') }}</li>
+      {% endif %}
+      <li>{{ nav_link('about','Про сайт') }}</li>
+    </ul>
+  </nav>
+</aside>

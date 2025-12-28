@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Friendline - Головна{% endblock %}
+
+{% block content %}
+
+  {% if current_user %}
+    {% include "partials/composer.html" %}
+  {% endif %}
+
+  <section class="feed" aria-label="Стрічка постів">
+    {% for post in posts %}
+      {% include "partials/post_card.html" %}
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% macro nav_link(endpoint, label) -%}
+  {% set href = url_for(endpoint) %}
+  {# вирізаємо схему+хост, лишаємо шлях #}
+  {% set href_path = href | replace(request.url.scheme ~ '://' ~ request.url.netloc, '') %}
+  {% set cur = (request.url.path.rstrip('/') or '/') %}
+  {% set link = (href_path.rstrip('/') or '/') %}
+  {% set active = (cur == link) %}
+  <a class="menu__link {{ 'menu__link--active' if active else '' }}"
+     href="{{ href }}" {{ 'aria-current=page' if active else '' }}>{{ label }}</a>
+{%- endmacro %}

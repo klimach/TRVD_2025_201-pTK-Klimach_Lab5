@@ -1,0 +1,37 @@
+<article class="comment card">
+    <header class="comment__header">
+        <div class="avatar avatar--sm" aria-hidden="true">{{ comment.author.first_name|first }}</div>
+
+        <div class="comment__meta">
+            <span class="comment__author">{{ comment.author.short_name }}</span>
+            <time class="comment__time" datetime="{{ comment.created_at | iso_datetime }}">
+                {{ comment.created_at | human_datetime }}
+            </time>
+        </div>
+
+        {% if current_user and (current_user.id == comment.author.id or current_user.id == comment.post.user_id) %}
+        <form class="comment__actions" method="post"
+            action="{{ url_for('comment_delete', post_id=comment.post.id, comment_id=comment.id) }}">
+            <button class="btn btn--ghost btn--icon" type="submit" aria-label="Видалити коментар"
+                onclick="return confirm('Видалити коментар?')">
+                <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+            </button>
+        </form>
+        {% endif %}
+    </header>
+
+    <div class="comment__body">{{ comment.content }}</div>
+
+    <footer class="comment__footer">
+        <form method="post" action="{{ url_for('comment_like', post_id=comment.post.id, comment_id=comment.id) }}">
+            <button class="chip chip--icon chip--small" type="submit" aria-label="Подобається">
+                <span class="material-symbols-outlined" 
+                {% if comment.is_liked %}
+                    style="font-variation-settings:'FILL' 1; color:#e53935" 
+                {% endif %}
+                    aria-hidden="true">favorite</span>
+                <span class="counter">{{ comment.likes | length }}</span>
+            </button>
+        </form>
+    </footer>
+</article>
